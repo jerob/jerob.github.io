@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jérémie Robert</title>
+    <meta name="description" content="Personal website and portfolio, Engineer.">
+    
+    <style>
+        /* --- CSS RESET & VARIABLES --- */
+        :root {
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --border: #e2e8f0;
+            --tag-bg: #eff6ff;
+            --tag-text: #1e40af;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --transition: all 0.2s ease-in-out;
+        }
+
+        /* Auto Dark Mode */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --card-bg: #1e293b;
+                --text-main: #f8fafc;
+                --text-muted: #94a3b8;
+                --primary: #3b82f6;
+                --primary-hover: #60a5fa;
+                --border: #334155;
+                --tag-bg: #1e3a8a;
+                --tag-text: #bfdbfe;
+                --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- HEADER --- */
+        header {
+            margin-bottom: 3rem;
+        }
+
+        .profile-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.25rem;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .bio {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 650px;
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        /* --- SKILLS --- */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background-color: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* --- PROJECTS & EXPERIENCE --- */
+        .card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .card-date {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .card-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- CONTACT & LINKS --- */
+        .links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            color: #ffffff;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 class="profile-title">Alex Martin</h1>
+            <div class="subtitle">Systems & Software Engineer</div>
+            <p class="bio">
+                Passionate about solving complex technical challenges, designing reliable system architectures, and optimizing performance. Specialized in software engineering, technical lead roles, and R&D.
+            </p>
+        </header>
+
+        <!-- Core Skills -->
+        <section>
+            <h2>Skills & Expertise</h2>
+            <div class="skills-grid">
+                <span class="skill-tag">Systems Architecture</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">C++</span>
+                <span class="skill-tag">Linux / DevOps</span>
+                <span class="skill-tag">Data Processing</span>
+                <span class="skill-tag">Agile Project Management</span>
+                <span class="skill-tag">Embedded Systems</span>
+            </div>
+        </section>
+
+        <!-- Featured Projects -->
+        <section>
+            <h2>Featured Projects</h2>
+            <div class="card-list">
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Real-Time Monitoring Platform</span>
+                        <span class="card-date">2024</span>
+                    </div>
+                    <p class="card-description">
+                        Designed a high-frequency data acquisition engine for industrial sensors. Reduced latency by 40% and built an automated alert pipeline.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Computational Algorithm Optimization</span>
+                        <span class="card-date">2023</span>
+                    </div>
+                    <p class="card-description">
+                        Refactored a legacy physics simulation engine. Introduced multi-threading and reduced memory footprint to support large-scale distributed execution.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section>
+            <h2>Work Experience</h2>
+            <div class="card-list">
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">R&D Engineer — TechCompany</span>
+                        <span class="card-date">2022 — Present</span>
+                    </div>
+                    <p class="card-description">
+                        Developing embedded software solutions, leading technical direction for a team of 4 engineers, and interfacing with product teams.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Consulting Engineer — Consulting Corp</span>
+                        <span class="card-date">2020 — 2022</span>
+                    </div>
+                    <p class="card-description">
+                        Delivered software engineering consulting for key accounts across energy and aerospace sectors.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Links & Contact -->
+        <section>
+            <h2>Get In Touch</h2>
+            <div class="links">
+                <a href="mailto:your.email@example.com" class="btn btn-primary">
+                    ✉️ Send Email
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn">
+                    LinkedIn
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener" class="btn">
+                    GitHub
+                </a>
+                <a href="#" class="btn">
+                    📄 Download Resume (PDF)
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© <span id="year"></span> Jérémie Robert — All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Automatically set current year in the footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
