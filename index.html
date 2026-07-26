@@ -3,40 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jérémie Robert</title>
-    <meta name="description" content="Personal website and portfolio, Engineer.">
+    <title>Jérémie Robert — Engineering & Articles</title>
+    <meta name="description" content="Personal blog and articles on systems engineering, software architecture, and technology.">
     
     <style>
-        /* --- CSS RESET & VARIABLES --- */
+        /* --- CLEAN LIGHT THEME (WHITE BACKGROUND) --- */
         :root {
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #475569;
+            --bg: #ffffff;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --text-light: #6b7280;
             --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --border: #e2e8f0;
-            --tag-bg: #eff6ff;
-            --tag-text: #1e40af;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            --radius: 12px;
-            --transition: all 0.2s ease-in-out;
-        }
-
-        /* Auto Dark Mode */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #0f172a;
-                --card-bg: #1e293b;
-                --text-main: #f8fafc;
-                --text-muted: #94a3b8;
-                --primary: #3b82f6;
-                --primary-hover: #60a5fa;
-                --border: #334155;
-                --tag-bg: #1e3a8a;
-                --tag-text: #bfdbfe;
-                --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-            }
+            --border: #e5e7eb;
+            --border-hover: #d1d5db;
+            --tag-bg: #f3f4f6;
+            --tag-text: #374151;
+            --code-bg: #f8fafc;
+            --radius: 8px;
         }
 
         * {
@@ -46,32 +29,40 @@
         }
 
         body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
-            line-height: 1.6;
-            padding: 2rem 1rem;
+            line-height: 1.7;
+            padding: 3rem 1.5rem;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 720px; /* Plus étroit pour une meilleure lisibilité d'articles */
             margin: 0 auto;
         }
 
-        /* --- HEADER --- */
+        /* --- HEADER & NAV --- */
         header {
-            margin-bottom: 3rem;
+            margin-bottom: 4rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2rem;
         }
 
-        .profile-title {
-            font-size: 2.25rem;
-            font-weight: 800;
-            letter-spacing: -0.025em;
+        .site-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
             margin-bottom: 0.25rem;
         }
 
-        .subtitle {
-            font-size: 1.25rem;
+        .site-title a {
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .role {
+            font-size: 1rem;
             color: var(--primary);
             font-weight: 600;
             margin-bottom: 1rem;
@@ -79,132 +70,104 @@
 
         .bio {
             color: var(--text-muted);
-            font-size: 1.05rem;
-            max-width: 650px;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
         }
 
-        /* --- SECTIONS --- */
-        section {
-            margin-bottom: 3rem;
-        }
-
-        h2 {
-            font-size: 1.25rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            margin-bottom: 1.25rem;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 0.5rem;
-        }
-
-        /* --- SKILLS --- */
-        .skills-grid {
+        .social-links {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .skill-tag {
-            background-color: var(--tag-bg);
-            color: var(--tag-text);
-            padding: 0.35rem 0.85rem;
-            border-radius: 9999px;
-            font-size: 0.875rem;
-            font-weight: 500;
-        }
-
-        /* --- PROJECTS & EXPERIENCE --- */
-        .card-list {
-            display: flex;
-            flex-direction: column;
             gap: 1.25rem;
         }
 
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
+        .social-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.15s ease;
         }
 
-        .card:hover {
-            border-color: var(--primary);
-            transform: translateY(-2px);
+        .social-links a:hover {
+            color: var(--primary);
         }
 
-        .card-header {
+        /* --- ARTICLES SECTION --- */
+        .section-title {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .article-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            group: article;
+        }
+
+        .article-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            margin-bottom: 0.5rem;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .card-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-        }
-
-        .card-date {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-        }
-
-        .card-description {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* --- CONTACT & LINKS --- */
-        .links {
-            display: flex;
             gap: 1rem;
-            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
         }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.6rem 1.2rem;
-            border-radius: 8px;
-            background-color: var(--card-bg);
+        .article-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.4;
             color: var(--text-main);
-            border: 1px solid var(--border);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
+            transition: color 0.15s ease;
         }
 
-        .btn:hover {
+        .article-card:hover .article-title {
             color: var(--primary);
-            border-color: var(--primary);
         }
 
-        .btn-primary {
-            background-color: var(--primary);
-            color: #ffffff;
-            border: 1px solid var(--primary);
+        .article-meta {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            white-space: nowrap;
         }
 
-        .btn-primary:hover {
-            background-color: var(--primary-hover);
-            color: #ffffff;
+        .article-excerpt {
+            color: var(--text-muted);
+            font-size: 0.975rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .article-tags {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            background-color: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 500;
         }
 
         /* --- FOOTER --- */
         footer {
-            text-align: center;
+            margin-top: 5rem;
             padding-top: 2rem;
-            font-size: 0.875rem;
-            color: var(--text-muted);
             border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-light);
         }
     </style>
 </head>
@@ -213,108 +176,79 @@
     <div class="container">
         <!-- Header -->
         <header>
-            <h1 class="profile-title">Jérémie Robert</h1>
-            <div class="subtitle">Systems & Software Engineer</div>
+            <h1 class="site-title"><a href="#">Alex Martin</a></h1>
+            <div class="role">Software & Systems Engineer</div>
             <p class="bio">
-                Passionate about solving complex technical challenges, designing reliable system architectures, and optimizing performance. Specialized in software engineering, technical lead roles, and R&D.
+                I write about systems architecture, low-level optimization, and software engineering practices.
             </p>
+            <div class="social-links">
+                <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
         </header>
 
-        <!-- Core Skills -->
-        <section>
-            <h2>Skills & Expertise</h2>
-            <div class="skills-grid">
-                <span class="skill-tag">Systems Architecture</span>
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">C++</span>
-                <span class="skill-tag">Linux / DevOps</span>
-                <span class="skill-tag">Embedded Systems</span>
-            </div>
-        </section>
-
-        <!-- Featured Projects -->
-        <section>
-            <h2>Featured Projects</h2>
-            <div class="card-list">
+        <!-- Articles Section -->
+        <main>
+            <h2 class="section-title">Articles & Notes</h2>
+            
+            <div class="article-list">
                 
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">Real-Time Monitoring Platform</span>
-                        <span class="card-date">2024</span>
+                <!-- Article 1 -->
+                <article class="article-card">
+                    <div class="article-header">
+                        <h3 class="article-title">Optimizing Real-Time Data Pipelines in C++</h3>
+                        <span class="article-meta">Jul 2026 • 6 min read</span>
                     </div>
-                    <p class="card-description">
-                        Designed a high-frequency data acquisition engine for industrial sensors. Reduced latency by 40% and built an automated alert pipeline.
+                    <p class="article-excerpt">
+                        A deep dive into lock-free queue structures and CPU cache alignment strategies to achieve sub-millisecond latencies under high throughput.
                     </p>
-                </div>
+                    <div class="article-tags">
+                        <span class="tag">C++</span>
+                        <span class="tag">Performance</span>
+                        <span class="tag">Architecture</span>
+                    </div>
+                </article>
 
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">Computational Algorithm Optimization</span>
-                        <span class="card-date">2023</span>
+                <!-- Article 2 -->
+                <article class="article-card">
+                    <div class="article-header">
+                        <h3 class="article-title">Why Minimalist Software Systems Fail (And How to Fix Them)</h3>
+                        <span class="article-meta">May 2026 • 4 min read</span>
                     </div>
-                    <p class="card-description">
-                        Refactored a legacy physics simulation engine. Introduced multi-threading and reduced memory footprint to support large-scale distributed execution.
+                    <p class="article-excerpt">
+                        Simplicity is hard. Exploring the balance between essential functionality, future scalability, and avoiding over-engineering in early-stage projects.
                     </p>
-                </div>
+                    <div class="article-tags">
+                        <span class="tag">System Design</span>
+                        <span class="tag">Philosophy</span>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="article-card">
+                    <div class="article-header">
+                        <h3 class="article-title">A Practical Guide to Linux Kernel Tracing</h3>
+                        <span class="article-meta">Feb 2026 • 10 min read</span>
+                    </div>
+                    <p class="article-excerpt">
+                        How to use eBPF and ftrace to diagnose performance bottlenecks and unexpected latency spikes in production Linux environments.
+                    </p>
+                    <div class="article-tags">
+                        <span class="tag">Linux</span>
+                        <span class="tag">eBPF</span>
+                        <span class="tag">DevOps</span>
+                    </div>
+                </article>
 
             </div>
-        </section>
-
-        <!-- Experience -->
-        <section>
-            <h2>Work Experience</h2>
-            <div class="card-list">
-                
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">R&D Engineer — TechCompany</span>
-                        <span class="card-date">2022 — Present</span>
-                    </div>
-                    <p class="card-description">
-                        Developing embedded software solutions, leading technical direction for a team of 4 engineers, and interfacing with product teams.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-title">Consulting Engineer — Consulting Corp</span>
-                        <span class="card-date">2020 — 2022</span>
-                    </div>
-                    <p class="card-description">
-                        Delivered software engineering consulting for key accounts across energy and aerospace sectors.
-                    </p>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Links & Contact -->
-        <section>
-            <h2>Get In Touch</h2>
-            <div class="links">
-                <a href="mailto:your.email@example.com" class="btn btn-primary">
-                    ✉️ Send Email
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn">
-                    LinkedIn
-                </a>
-                <a href="https://github.com" target="_blank" rel="noopener" class="btn">
-                    GitHub
-                </a>
-                <a href="#" class="btn">
-                    📄 Download Resume (PDF)
-                </a>
-            </div>
-        </section>
+        </main>
 
         <!-- Footer -->
         <footer>
-            <p>© <span id="year"></span> Jérémie Robert — All rights reserved.</p>
+            <p>© <span id="year"></span> Jérémie Robert</p>
         </footer>
     </div>
 
     <script>
-        // Automatically set current year in the footer
         document.getElementById('year').textContent = new Date().getFullYear();
     </script>
 </body>
